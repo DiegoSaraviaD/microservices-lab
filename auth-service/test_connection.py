@@ -1,0 +1,36 @@
+import os
+import psycopg2
+import redis
+ 
+# Variables de entorno (puedes definirlas en tu .env local)
+POSTGRES_USER = os.getenv("POSTGRES_USER", "devuser")
+POSTGRES_PASSWORD = os.getenv("POSTGRES_PASSWORD", "devpass")
+POSTGRES_DB = os.getenv("POSTGRES_DB", "main_db")
+POSTGRES_HOST = os.getenv("POSTGRES_HOST", "postgres")
+POSTGRES_PORT = os.getenv("POSTGRES_PORT", "5432")
+ 
+REDIS_HOST = os.getenv("REDIS_HOST", "redis")
+REDIS_PORT = os.getenv("REDIS_PORT", "6379")
+ 
+print("🔍 Probando conexión con PostgreSQL...")
+try:
+    conn = psycopg2.connect(
+        user=POSTGRES_USER,
+        password=POSTGRES_PASSWORD,
+        dbname=POSTGRES_DB,
+        host=POSTGRES_HOST,
+        port=POSTGRES_PORT
+    )
+    print("✅ Conectado correctamente a PostgreSQL")
+    conn.close()
+except Exception as e:
+    print("❌ Error conectando a PostgreSQL:", e)
+ 
+print("\n🔍 Probando conexión con Redis...")
+try:
+    r = redis.Redis(host=REDIS_HOST, port=REDIS_PORT)
+    r.set("test", "ok")
+    value = r.get("test")
+    print(f"✅ Conectado a Redis, valor guardado: {value}")
+except Exception as e:
+    print("❌ Error conectando a Redis:", e)
